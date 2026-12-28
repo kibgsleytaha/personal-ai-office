@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Your AI Office</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="office-room.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail">
+        <a class="brand" href="#office" aria-label="Your AI Office home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><b>your office</b><small>PERSONAL WORKSPACE</small></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <div class="workspace-avatar">Y</div>
+          <div><b>My workspace</b><small>Private office</small></div>
+          <span class="chevron">⌄</span>
+        </div>
+
+        <div class="rail-label">WORKSPACE</div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="office"><span class="nav-icon">▦</span><span>The floor</span><span class="nav-count live-dot"></span></button>
+          <button class="nav-item" data-view="team"><span class="nav-icon">♙</span><span>My team</span><span class="nav-count" id="teamCount">07</span></button>
+          <button class="nav-item" data-view="tasks"><span class="nav-icon">▤</span><span>Task board</span><span class="nav-count" id="taskCount">0</span></button>
+          <button class="nav-item" data-view="activity"><span class="nav-icon">◷</span><span>Activity</span></button>
+        </nav>
+
+        <div class="rail-spacer"></div>
+
+        <section class="manager-mini">
+          <div class="manager-mini-top"><span class="mini-orbit">✳</span><span class="online-dot"></span></div>
+          <div class="manager-mini-name">Mira <span class="mini-tag">MANAGER</span></div>
+          <p>Your team’s coordinator. Give Mira a task and she’ll find the right person.</p>
+          <button id="askManagerLink" class="manager-link">Talk to Mira <span>↗</span></button>
+        </section>
+
+        <div class="rail-footer">
+          <span class="avatar-user">A</span>
+          <span class="user-lines"><b>Workspace owner</b><small>You’re the boss</small></span>
+          <button class="more-button" aria-label="More options">···</button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="crumbs"><span>My workspace</span><span class="crumb-divider">/</span><b id="pageCrumb">The floor</b></div>
+          <div class="top-actions">
+            <div class="clock-label"><span class="clock-sun">☼</span><span id="localClock">09:41 AM</span><span class="clock-city">LOCAL TIME</span></div>
+            <span class="top-separator"></span>
+            <button class="mode-control" id="modeToggle" title="Switch between simulation and real Codex agents">
+              <span class="mode-lamp" id="modeLamp"></span><span id="modeLabel">SIMULATION</span><span class="toggle-track"><i></i></span>
+            </button>
+            <button class="icon-button notification-button" aria-label="Notifications" id="notificationsButton"><span>♧</span><i class="notification-dot"></i></button>
+            <button class="help-button" id="helpButton">?</button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <section class="content-column">
+            <section class="view-panel active" id="officeView" aria-labelledby="officeTitle">
+              <div class="page-heading">
+                <div>
+                  <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR WORKSPACE <span class="eyebrow-line"></span> <span id="todayLabel">WEDNESDAY, DEC 3</span></div>
+                  <h1 id="officeTitle">The office <span class="wave">✳</span></h1>
+                  <p class="page-subtitle">Your team is here. What should we work on?</p>
+                </div>
+                <div class="heading-actions">
+                  <button class="soft-button" id="centerViewButton"><span>⌖</span> Center view</button>
+                  <button class="avatar-stack-button" id="teamPeekButton" aria-label="View the team"><span class="stack-avatar stack-one">N</span><span class="stack-avatar stack-two">O</span><span class="stack-avatar stack-three">L</span><span class="stack-more">+3</span></button>
+                </div>
+              </div>
+
+              <section class="work-dashboard" aria-label="Office work dashboard">
+                <div class="work-dashboard-title"><div><div class="overline">OFFICE DASHBOARD</div><h2>Work at a glance</h2></div><span class="dashboard-updated" id="dashboardUpdated">Live</span></div>
+                <div class="work-metrics">
+                  <article><span>Work finished</span><b id="metricCompleted">0</b></article>
+                  <article><span>Mira approved</span><b id="metricApproved">0</b></article>
+                  <article><span>In progress</span><b id="metricActive">0</b></article>
+                  <article><span>Needs attention</span><b id="metricAttention">0</b></article>
+                </div>
+              </section>
+
+              <div class="scene-card">
+                <div class="scene-toolbar">
+                  <div class="scene-toolbar-title"><span class="scene-status-dot"></span><b>TEAM FLOOR</b><span class="scene-subtitle">All desks</span></div>
+                  <div class="scene-toolbar-right"><span class="occupancy" id="occupancyLabel">07 people</span><button class="scene-tool" id="zoomOut" aria-label="Zoom out">−</button><button class="scene-tool zoom-value" id="zoomReset">100%</button><button class="scene-tool" id="zoomIn" aria-label="Zoom in">+</button><span class="scene-toolbar-separator"></span><button class="scene-tool expand-button" id="expandScene" aria-label="Expand office view">⛶</button></div>
+                </div>
+                <div class="scene-viewport" id="sceneViewport">
+                  <svg id="officeScene" viewBox="0 0 1280 760" role="img" aria-label="Interactive isometric pixel-art office. Select any teammate or the task board to open details."></svg>
+                  <div class="scene-corner-label"><span class="corner-spark">✳</span><span>YOUR TEAM, AT WORK</span></div>
+                  <div class="scene-help"><span class="help-mouse">⌖</span> Click a coworker to see what they’re doing</div>
+                </div>
+                <div class="scene-legend"><span><i class="legend-dot dot-working"></i> Working</span><span><i class="legend-dot dot-review"></i> Mira review</span><span><i class="legend-dot dot-idle"></i> Available</span><span class="legend-note" id="sceneModeNote">Select a coworker or tap the wall dashboard.</span></div>
+              </div>
+
+              <section class="team-chat-card">
+                <div class="team-chat-heading"><div><div class="overline">HANDOFFS & TEAM CHAT</div><h2>What the team is saying</h2></div><span class="team-chat-live"><i></i> LIVE</span></div>
+                <p class="team-chat-intro">Mira’s instructions, specialist updates, and review notes appear here as real work moves between desks.</p>
+                <div class="team-chat-list" id="teamChat"></div>
+              </section>
+
+              <div class="composer-card" id="taskComposer">
+                <div class="composer-avatar manager-avatar">M<span class="avatar-spark">✳</span></div>
+                <div class="composer-main">
+                  <div class="composer-heading"><b>Tell Mira what you need</b><span class="manager-presence"><i></i> Your AI manager</span></div>
+                  <form id="taskForm">
+                    <textarea id="taskPrompt" rows="2" maxlength="4000" placeholder="Describe a task, a question to research, or something you’d like made…" required></textarea>
+                    <div class="composer-bottom">
+                      <div class="composer-options"><label for="assigneeSelect">Assign to</label><div class="select-wrap"><select id="assigneeSelect" aria-label="Choose a specialist"><option value="auto">Let Mira decide</option></select><span>⌄</span></div><span class="composer-divider"></span><span class="privacy-note"><span>◉</span> Only you can see this office</span></div>
+                      <button class="delegate-button" id="delegateButton" type="submit"><span class="delegate-icon">↗</span><span>Delegate task</span><span class="button-arrow">→</span></button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="below-scene-row">
+                <div class="section-title"><span>In progress</span><span class="section-count" id="inProgressCount">0</span></div>
+                <button class="text-button" data-open-view="tasks">View task board <span>→</span></button>
+              </div>
+              <div class="task-strip" id="taskStrip"></div>
+            </section>
+
+            <section class="view-panel" id="teamView" aria-labelledby="teamTitle">
+              <div class="page-heading simple-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> PEOPLE & SPECIALTIES</div><h1 id="teamTitle">Your team</h1><p class="page-subtitle">A small, focused team with different strengths.</p></div><button class="soft-button" data-open-view="office">← Back to the floor</button></div>
+              <div class="team-grid" id="teamGrid"></div>
+            </section>
+
+            <section class="view-panel" id="tasksView" aria-labelledby="tasksTitle">
+              <div class="page-heading simple-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> WORK & DECISIONS</div><h1 id="tasksTitle">Task board</h1><p class="page-subtitle">Mira delegates, reviews each result, and moves approved work forward automatically.</p></div><button class="primary-small" data-open-view="office">＋ New task</button></div>
+              <div class="board-columns"><div class="board-column"><div class="board-heading"><i class="board-dot dot-working"></i><b>In motion</b><span id="boardActiveCount">0</span></div><div id="boardActive"></div></div><div class="board-column"><div class="board-heading"><i class="board-dot dot-review"></i><b>Mira’s review</b><span id="boardReviewCount">0</span></div><div id="boardReview"></div></div><div class="board-column"><div class="board-heading"><i class="board-dot dot-done"></i><b>Done</b><span id="boardDoneCount">0</span></div><div id="boardDone"></div></div></div>
+            </section>
+
+            <section class="view-panel" id="activityView" aria-labelledby="activityTitle">
+              <div class="page-heading simple-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> A CLEAR PAPER TRAIL</div><h1 id="activityTitle">Activity</h1><p class="page-subtitle">Every delegation, handoff, review, and approval in one place.</p></div></div>
+              <div class="activity-page-card"><div class="activity-timeline" id="activityTimeline"></div></div>
+            </section>
+          </section>
+
+          <aside class="right-column" aria-label="Team and manager details">
+            <section class="right-card manager-card">
+              <div class="right-card-top"><div class="manager-portrait">M<span>✳</span></div><div class="manager-card-copy"><div class="manager-name-row"><b>Mira</b><span class="manager-role-pill">MANAGER</span></div><div class="manager-subline"><i id="managerStatusDot"></i><span id="managerStatusText">Ready to coordinate</span></div></div><button class="more-button card-more" aria-label="Manager options">···</button></div>
+              <p class="manager-description">I coordinate each step, review it, and move approved work to the next specialist automatically. You can follow each handoff here.</p>
+              <div class="manager-mode-line"><span class="mode-indicator" id="managerModeIndicator"></span><span id="managerModeText">Simulation preview</span><button class="info-inline" id="modeInfo" aria-label="About this mode">i</button></div>
+            </section>
+
+            <section class="right-card review-card" id="reviewCard">
+              <div class="card-heading-row"><div><div class="overline">MANAGER’S DESK</div><h2>Mira’s decisions <span class="review-count" id="reviewCount">0</span></h2></div><button class="tiny-icon" id="refreshButton" aria-label="Refresh">↻</button></div>
+              <div id="reviewContent" class="review-content"></div>
+            </section>
+
+            <section class="right-card team-card">
+              <div class="card-heading-row"><div><div class="overline">THE PEOPLE</div><h2>Your team <span class="muted-count" id="teamOnlineCount">07</span></h2></div><button class="text-button small" data-open-view="team">See all <span>→</span></button></div>
+              <div class="team-list" id="teamList"></div>
+            </section>
+
+            <section class="right-card overnight-card" aria-label="Continuous doctor workflow">
+              <div class="overnight-top"><span class="overnight-dot"></span><span class="overline">CONTINUOUS WORK · NO SCHEDULE</span></div>
+              <b>Doctor website workflow</b>
+              <p id="queueStatus">Checking queue…</p>
+              <div class="queue-count" id="queueCount">0 / 100 prospect packages today</div>
+              <small id="queueDetail">The queue runs while this Mac and the office server are awake and Codex Live is on.</small>
+            </section>
+
+            <section class="right-card gmail-workflow-card" aria-label="Gmail outreach connection">
+              <div class="gmail-top"><span class="gmail-mark">G</span><div><div class="overline">MIRA’S OUTREACH</div><b id="gmailStatusTitle">Checking office Gmail…</b></div><span class="gmail-connected-dot" id="gmailStatusDot" title="Office Gmail status"></span></div>
+              <p id="gmailStatusEmail">No account connected</p>
+              <small id="gmailDetails">Connect Gmail once so Mira’s office can send without asking you to approve each email. Marketing messages require a recorded opt-in.</small>
+              <small id="gmailMailCount">0 office emails sent.</small>
+              <div class="gmail-actions"><button class="integration-action" id="gmailConnectButton">Connect Gmail</button><button class="soft-button hidden" id="gmailDisconnectButton">Disconnect</button></div>
+              <a class="gmail-setup-link" href="GMAIL_SETUP.md" target="_blank" rel="noreferrer">Open Gmail setup steps</a>
+              <details class="gmail-consent-details">
+                <summary>Add an opted-in doctor</summary>
+                <form id="gmailConsentForm">
+                  <input id="consentName" maxlength="120" placeholder="Doctor or clinic" required />
+                  <input id="consentEmail" type="email" maxlength="254" placeholder="Business email" required />
+                  <input id="consentDate" type="date" required />
+                  <input id="consentSource" maxlength="240" placeholder="How they opted in" required />
+                  <textarea id="consentEvidence" maxlength="1200" rows="2" placeholder="Evidence: signup form, referral, or their written request" required></textarea>
+                  <label><input id="consentConfirmed" type="checkbox" required /> I verified they expressly agreed to receive marketing emails.</label>
+                  <button class="integration-action" type="submit">Save opted-in contact</button>
+                </form>
+                <small id="consentedContactCount">No opted-in contacts saved.</small>
+              </details>
+            </section>
+
+            <section class="right-card verified-email-card" aria-label="Verified public business emails">
+              <div class="card-heading-row"><div><div class="overline">NORA’S EMAIL GATE</div><h2>Verified business emails <span class="muted-count" id="verifiedEmailCount">0</span></h2></div></div>
+              <p class="verified-email-note">Only contacts with a sourced public email and domain MX records pass to the team. MX does not test the individual inbox and does not mean marketing consent.</p>
+              <div id="verifiedEmailList" class="verified-email-list"></div>
+            </section>
+
+            <section class="right-card phone-workflow-card" id="phoneAccessCard" aria-label="Phone access">
+              <div class="overline">PHONE ACCESS</div>
+              <b>Open this office on your phone</b>
+              <small id="phoneAccessDetails">Loading private phone access…</small>
+              <a id="phoneAccessUrl" class="phone-access-url" hidden></a>
+              <small id="phoneRemoteAccessHint" hidden></small>
+              <a id="phoneRemoteAccessUrl" class="phone-access-url phone-remote-link" hidden></a>
+              <div class="phone-access-code-row"><code id="phoneAccessCode">••••••</code><button class="soft-button" id="copyPhoneCode" type="button">Copy code</button></div>
+            </section>
+
+            <section class="right-card integration-card" id="integrationCard">
+              <div class="integration-icon"><span>⌘</span></div>
+              <div class="integration-copy"><b id="integrationTitle">Codex not checked yet</b><p id="integrationText">Live mode runs real Codex agents through your existing Mac sign-in.</p></div>
+              <button class="integration-action" id="integrationAction">Check</button>
+            </section>
+
+            <div class="private-note"><span>◈</span><span>Your office is private and runs on this Mac. Live tasks use your existing Codex sign-in.</span></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="detail-drawer" id="detailDrawer" aria-live="polite"></aside>
+    <div class="toast" id="toast" role="status"></div>
+
+    <dialog class="help-dialog" id="helpDialog">
+      <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div class="dialog-icon">✳</div><div class="overline">A PRIVATE WORKSPACE</div><h2>How this office works</h2>
+      <p><b>Simulation</b> previews the team, handoffs, progress, and review flow. It never calls an AI model or creates real work.</p>
+      <p><b>Codex Live</b> asks Mira to choose a specialist, runs that specialist as a real Codex CLI agent on this Mac, then has Mira review and approve the result automatically. The office does not wait for your approval.</p>
+      <p class="dialog-footnote">Live agents can create files only inside this office’s deliverables folder. Your Mac must have Codex CLI installed and signed in.</p>
+      <form method="dialog"><button class="dialog-done">Got it</button></form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
