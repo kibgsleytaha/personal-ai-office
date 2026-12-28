@@ -1,0 +1,7 @@
+data/
+deliverables/
+.env*
+OWNER_PLAYBOOK.md
+node_modules/
+.DS_Store
+*.log
